@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Challza - Post it. Challenge it. Win it.</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f8fa;
+  color: #171923;
+}
+
+header {
+  background: white;
+  padding: 17px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: #6554e8;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  margin-left: 16px;
+  font-size: 14px;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: white;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #6554e8;
+}
+
+.hero p {
+  color: #666;
+  line-height: 1.6;
+  max-width: 450px;
+  margin: auto;
+}
+
+.btn {
+  background: #6554e8;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  margin-top: 22px;
+}
+
+.section {
+  padding: 30px 6%;
+  max-width: 850px;
+  margin: auto;
+}
+
+.section h2 {
+  margin-bottom: 20px;
+}
+
+.post {
+  background: white;
+  padding: 20px;
+  border-radius: 13px;
+  margin-bottom: 18px;
+  border: 1px solid #eee;
+}
+
+.user {
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.post p {
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.challenge {
+  background: #f0efff;
+  padding: 13px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  color: #5142c5;
+}
+
+.vote {
+  background: #6554e8;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.vote:disabled {
+  background: #aaa;
+  cursor: default;
+}
+
+.count {
+  margin-left: 10px;
+  color: #666;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #888;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Challza.</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#challenges">Challenges</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Post it. <span>Challenge it.</span> Win it.</h1>
+  <p>
+    Welcome to Challza, where ideas compete,
+    people connect, and the community decides
+    who wins.
+  </p>
+  <button class="btn" onclick="document.getElementById('challenges').scrollIntoView({behavior:'smooth'})">
+    Explore Challenges
+  </button>
+</section>
+
+<section class="section" id="challenges">
+  <h2>Trending Challenges</h2>
+
+  <div class="post">
+    <div class="user">👤 Alex · Global</div>
+    <p>Who has the better football skills?</p>
+
+    <div class="challenge">
+      ⚡ Challenge: Team A vs Team B
+    </div>
+
+    <button class="vote" onclick="vote(this)">
+      Vote for A
+    </button>
+    <span class="count">0 votes</span>
+  </div>
+
+  <div class="post">
+    <div class="user">👤 Sarah · Global</div>
+    <p>Which design looks better?</p>
+
+    <div class="challenge">
+      ⚡ Challenge: Design 1 vs Design 2
+    </div>
+
+    <button class="vote" onclick="vote(this)">
+      Vote for Design 1
+    </button>
+    <span class="count">0 votes</span>
+  </div>
+
+</section>
+
+<footer>
+  © 2026 Challza. All rights reserved.
+  <br><br>
+  Post it. Challenge it. Win it.
+</footer>
+
+<script>
+function vote(button) {
+  if (button.disabled) return;
+
+  const count = button.nextElementSibling;
+  const votes = parseInt(count.dataset.votes || "0") + 1;
+
+  count.dataset.votes = votes;
+  count.textContent = votes + (votes === 1 ? " vote" : " votes");
+
+  button.disabled = true;
+  button.textContent = "Voted ✓";
+}
+</script>
+
+</body>
+</html>
