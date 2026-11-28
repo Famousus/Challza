@@ -4,216 +4,278 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Challza - Post it. Challenge it. Win it.</title>
+<title>Challza - Challenge the World</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f7f8fa;
-  color: #171923;
-}
-
-header {
-  background: white;
-  padding: 17px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #eee;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: 800;
-  color: #6554e8;
-}
-
-nav a {
-  text-decoration: none;
-  color: #333;
-  margin-left: 16px;
-  font-size: 14px;
-}
-
-.hero {
-  text-align: center;
-  padding: 65px 20px;
-  background: white;
-}
-
-.hero h1 {
-  font-size: 38px;
-  margin-bottom: 15px;
-}
-
-.hero h1 span {
-  color: #6554e8;
-}
-
-.hero p {
-  color: #666;
-  line-height: 1.6;
-  max-width: 450px;
-  margin: auto;
-}
-
-.btn {
-  background: #6554e8;
-  color: white;
-  border: none;
-  padding: 13px 22px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 15px;
-  margin-top: 22px;
-}
-
-.section {
-  padding: 30px 6%;
-  max-width: 850px;
-  margin: auto;
-}
-
-.section h2 {
-  margin-bottom: 20px;
-}
-
-.post {
-  background: white;
-  padding: 20px;
-  border-radius: 13px;
-  margin-bottom: 18px;
-  border: 1px solid #eee;
-}
-
-.user {
-  font-weight: bold;
-  margin-bottom: 12px;
-}
-
-.post p {
-  color: #555;
-  line-height: 1.5;
-  margin-bottom: 15px;
-}
-
-.challenge {
-  background: #f0efff;
-  padding: 13px;
-  border-radius: 8px;
-  margin-bottom: 15px;
-  color: #5142c5;
-}
-
-.vote {
-  background: #6554e8;
-  color: white;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-.vote:disabled {
-  background: #aaa;
-  cursor: default;
-}
-
-.count {
-  margin-left: 10px;
-  color: #666;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #888;
-  font-size: 13px;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7f7fb;color:#191927}
+header{background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.logo{font-size:26px;font-weight:900;color:#6554e8}
+.container{max-width:650px;margin:35px auto;padding:20px}
+.hero{text-align:center;padding:35px 10px}
+.hero h1{font-size:35px;margin-bottom:12px}
+.hero span{color:#6554e8}
+.hero p{color:#777;line-height:1.6}
+.card{background:white;padding:25px;border-radius:15px;border:1px solid #eee;margin:20px 0}
+input{width:100%;padding:14px;margin:9px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
+button{background:#6554e8;color:white;border:0;padding:13px 20px;border-radius:8px;cursor:pointer;font-size:15px}
+button:disabled{opacity:.6}
+.full{width:100%;margin-top:12px}
+.switch{text-align:center;margin-top:17px;color:#6554e8;cursor:pointer}
+.muted{color:#777;font-size:14px;line-height:1.5}
+.hidden{display:none!important}
+#message{padding:12px;border-radius:8px;margin-top:12px;font-size:14px;display:none}
+footer{text-align:center;padding:30px;color:#888;font-size:13px}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">Challza.</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#challenges">Challenges</a>
-  </nav>
+<div class="logo">Challza.</div>
+<div id="headerUser" class="muted">Welcome!</div>
 </header>
 
-<section class="hero" id="home">
-  <h1>Post it. <span>Challenge it.</span> Win it.</h1>
-  <p>
-    Welcome to Challza, where ideas compete,
-    people connect, and the community decides
-    who wins.
-  </p>
-  <button class="btn" onclick="document.getElementById('challenges').scrollIntoView({behavior:'smooth'})">
-    Explore Challenges
-  </button>
+<main class="container">
+
+<section class="hero">
+<h1>Post it. <span>Challenge it.</span> Win it.</h1>
+<p>Welcome to Challza, where ideas compete, people connect and the community decides who wins.</p>
 </section>
 
-<section class="section" id="challenges">
-  <h2>Trending Challenges</h2>
+<div id="message"></div>
 
-  <div class="post">
-    <div class="user">👤 Alex · Global</div>
-    <p>Who has the better football skills?</p>
+<section class="card" id="authBox">
 
-    <div class="challenge">
-      ⚡ Challenge: Team A vs Team B
-    </div>
+<div id="signupBox">
+<h2>Create your account</h2>
+<p class="muted">Join the global Challza community.</p>
 
-    <button class="vote" onclick="vote(this)">
-      Vote for A
-    </button>
-    <span class="count">0 votes</span>
-  </div>
+<input id="signupName" placeholder="Your display name" maxlength="40">
+<input id="signupUsername" placeholder="Username (e.g. alex123)" maxlength="20">
+<input id="signupEmail" type="email" placeholder="Email address">
+<input id="signupPassword" type="password" placeholder="Create password (minimum 8 characters)">
 
-  <div class="post">
-    <div class="user">👤 Sarah · Global</div>
-    <p>Which design looks better?</p>
+<button class="full" id="signupBtn" onclick="signUp()">Create account</button>
 
-    <div class="challenge">
-      ⚡ Challenge: Design 1 vs Design 2
-    </div>
+<p class="switch" onclick="showLogin()">Already have an account? Log in</p>
+</div>
 
-    <button class="vote" onclick="vote(this)">
-      Vote for Design 1
-    </button>
-    <span class="count">0 votes</span>
-  </div>
+<div id="loginBox" class="hidden">
+<h2>Welcome back!</h2>
+<p class="muted">Log in to your Challza account.</p>
+
+<input id="loginEmail" type="email" placeholder="Email address">
+<input id="loginPassword" type="password" placeholder="Password">
+
+<button class="full" id="loginBtn" onclick="logIn()">Log in</button>
+
+<p class="switch" onclick="showSignup()">Don't have an account? Sign up</p>
+</div>
 
 </section>
 
-<footer>
-  © 2026 Challza. All rights reserved.
-  <br><br>
-  Post it. Challenge it. Win it.
-</footer>
+<section class="card hidden" id="profileBox">
+<h2>Your Challza account 🎉</h2>
+<p id="profileName" style="margin-top:15px;font-weight:bold"></p>
+<p id="profileUsername" class="muted"></p>
+<p id="profileEmail" class="muted"></p>
+<button class="full" onclick="logOut()">Log out</button>
+</section>
+
+<section class="card">
+<h2>About Challza</h2>
+<p class="muted" style="margin-top:10px">
+Share your ideas, challenge others and let the world decide. Your next big challenge starts here.
+</p>
+</section>
+
+</main>
+
+<footer>© 2026 Challza. Post it. Challenge it. Win it.</footer>
 
 <script>
-function vote(button) {
-  if (button.disabled) return;
+// 1. ADD YOUR SUPABASE DETAILS HERE
 
-  const count = button.nextElementSibling;
-  const votes = parseInt(count.dataset.votes || "0") + 1;
+const SUPABASE_URL = "https://supabase.com/dashboard/project/lcfxamkumabjqojfrrqo/sql/32c9c56b-4386-4983-b335-3b239455d920";
+const SUPABASE_KEY = "sb_publishable_9iNauKyR-qEa5o32epz3Fg_o9Ohb6K7";
 
-  count.dataset.votes = votes;
-  count.textContent = votes + (votes === 1 ? " vote" : " votes");
+// 2. CONNECT TO SUPABASE
 
-  button.disabled = true;
-  button.textContent = "Voted ✓";
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+let currentUser = null;
+
+function message(text){
+const box = document.getElementById("message");
+box.textContent = text;
+box.style.display = "block";
 }
+
+function clearMessage(){
+document.getElementById("message").style.display = "none";
+}
+
+function showLogin(){
+clearMessage();
+document.getElementById("signupBox").classList.add("hidden");
+document.getElementById("loginBox").classList.remove("hidden");
+}
+
+function showSignup(){
+clearMessage();
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("signupBox").classList.remove("hidden");
+}
+
+// 3. REGISTER
+
+async function signUp(){
+clearMessage();
+
+const name = document.getElementById("signupName").value.trim();
+const username = document.getElementById("signupUsername").value.trim().toLowerCase();
+const email = document.getElementById("signupEmail").value.trim();
+const password = document.getElementById("signupPassword").value;
+
+if(!name || !username || !email || !password){
+return message("Please complete all fields.");
+}
+
+if(!/^[a-z0-9_]{3,20}$/.test(username)){
+return message("Username must be 3-20 characters using letters, numbers or underscores.");
+}
+
+if(password.length < 8){
+return message("Your password must have at least 8 characters.");
+}
+
+const btn = document.getElementById("signupBtn");
+btn.disabled = true;
+btn.textContent = "Creating account...";
+
+try{
+const {data,error} = await db.auth.signUp({
+email,
+password,
+options:{
+data:{
+username:username,
+display_name:name
+},
+emailRedirectTo:location.origin + location.pathname
+}
+});
+
+if(error) throw error;
+
+if(data.session){
+message("Account created successfully! Welcome to Challza.");
+}else{
+message("Account created! Check your email for a verification link before logging in.");
+}
+}catch(error){
+message(error.message);
+}finally{
+btn.disabled = false;
+btn.textContent = "Create account";
+}
+}
+
+// 4. LOGIN
+
+async function logIn(){
+clearMessage();
+
+const email = document.getElementById("loginEmail").value.trim();
+const password = document.getElementById("loginPassword").value;
+
+if(!email || !password){
+return message("Enter your email and password.");
+}
+
+const btn = document.getElementById("loginBtn");
+btn.disabled = true;
+btn.textContent = "Logging in...";
+
+try{
+const {error} = await db.auth.signInWithPassword({
+email,
+password
+});
+
+if(error) throw error;
+
+message("Login successful!");
+}catch(error){
+message(error.message);
+}finally{
+btn.disabled = false;
+btn.textContent = "Log in";
+}
+}
+
+// 5. DISPLAY USER PROFILE
+
+async function updatePage(user){
+currentUser = user;
+
+if(user){
+document.getElementById("authBox").classList.add("hidden");
+document.getElementById("profileBox").classList.remove("hidden");
+document.getElementById("headerUser").textContent = "My account";
+
+const {data} = await db
+.from("profiles")
+.select("username, display_name")
+.eq("id",user.id)
+.maybeSingle();
+
+document.getElementById("profileName").textContent =
+data?.display_name || "Challza member";
+
+document.getElementById("profileUsername").textContent =
+"@" + (data?.username || "member");
+
+document.getElementById("profileEmail").textContent = user.email || "";
+}else{
+document.getElementById("authBox").classList.remove("hidden");
+document.getElementById("profileBox").classList.add("hidden");
+document.getElementById("headerUser").textContent = "Welcome!";
+}
+}
+
+// 6. LOGOUT
+
+async function logOut(){
+const {error} = await db.auth.signOut();
+
+if(error){
+message(error.message);
+return;
+}
+
+message("You have logged out successfully.");
+showLogin();
+}
+
+// 7. CHECK LOGIN STATUS
+
+db.auth.onAuthStateChange((event,session)=>{
+updatePage(session?.user || null);
+});
+
+db.auth.getSession().then(({data})=>{
+updatePage(data.session?.user || null);
+});
+
 </script>
 
 </body>
-</html>
+  </html>
+  
