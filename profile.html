@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile - Challza</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f7fb;
+  color: #191927;
+}
+
+header {
+  background: white;
+  padding: 17px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  color: #6554e8;
+  font-size: 25px;
+  font-weight: 900;
+}
+
+nav {
+  display: flex;
+  gap: 15px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #777;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+nav a.active {
+  color: #6554e8;
+}
+
+.container {
+  max-width: 750px;
+  margin: 35px auto;
+  padding: 15px;
+}
+
+.profile-card, .activity {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.profile-top {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.avatar {
+  width: 85px;
+  height: 85px;
+  background: #eeeaff;
+  color: #6554e8;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  margin: 0 auto 15px;
+}
+
+.profile-top h1 {
+  margin-bottom: 8px;
+}
+
+.profile-top p, .activity p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.stats strong {
+  display: block;
+  color: #6554e8;
+  font-size: 20px;
+}
+
+.stats span {
+  color: #777;
+  font-size: 12px;
+}
+
+.activity h2 {
+  margin-bottom: 15px;
+}
+
+.activity p {
+  text-align: center;
+  padding: 25px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #888;
+  font-size: 13px;
+}
+
+@media(max-width: 500px) {
+  header { padding: 16px; }
+  nav { gap: 9px; }
+  nav a { font-size: 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Challza.</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="challenges.html">Challenges</a>
+    <a href="community.html">Community</a>
+    <a href="leaderboard.html">Ranking</a>
+    <a href="profile.html" class="active">Profile</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="profile-card">
+    <div class="profile-top">
+      <div class="avatar">👤</div>
+      <h1>Your Profile</h1>
+      <p>Your Challza journey starts here.</p>
+    </div>
+
+    <div class="stats">
+      <div>
+        <strong>0</strong>
+        <span>Posts</span>
+      </div>
+      <div>
+        <strong>0</strong>
+        <span>Challenges</span>
+      </div>
+      <div>
+        <strong>0</strong>
+        <span>Points</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="activity">
+    <h2>Your Activity</h2>
+    <p>Your posts and challenge activities will appear here.</p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Challza. Post it. Challenge it. Win it.
+</footer>
+
+</body>
+  </html>
+                                                   
