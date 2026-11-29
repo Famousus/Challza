@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leaderboard - Challza</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f7fb;
+  color: #191927;
+}
+
+header {
+  background: white;
+  padding: 17px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  color: #6554e8;
+  font-size: 25px;
+  font-weight: 900;
+}
+
+nav {
+  display: flex;
+  gap: 15px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #777;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+nav a.active {
+  color: #6554e8;
+}
+
+.container {
+  max-width: 800px;
+  margin: 35px auto;
+  padding: 15px;
+}
+
+.intro {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 15px;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.intro h1 {
+  margin-bottom: 12px;
+}
+
+.intro h1 span {
+  color: #6554e8;
+}
+
+.intro p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.board {
+  margin-top: 25px;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 15px;
+  padding: 22px;
+}
+
+.board h2 {
+  margin-bottom: 20px;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px 10px;
+}
+
+.empty .icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.empty p {
+  color: #777;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #888;
+  font-size: 13px;
+}
+
+@media(max-width: 500px) {
+  header { padding: 16px; }
+  nav { gap: 10px; }
+  nav a { font-size: 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Challza.</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="challenges.html">Challenges</a>
+    <a href="community.html">Community</a>
+    <a href="leaderboard.html" class="active">Ranking</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="intro">
+    <h1>Challza <span>Leaderboard.</span></h1>
+    <p>
+      Every contribution counts.
+      Compete, participate and earn your place
+      among the community's top contributors.
+    </p>
+  </section>
+
+  <section class="board">
+    <h2>Top Contributors</h2>
+
+    <div class="empty">
+      <div class="icon">🏆</div>
+      <h3>The competition starts soon!</h3>
+      <p>
+        Our leaderboard will recognize members
+        who make valuable contributions to Challza.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Challza. Post it. Challenge it. Win it.
+</footer>
+
+</body>
+</html>
