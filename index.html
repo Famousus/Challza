@@ -10,24 +10,226 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f7f7fb;color:#191927}
-header{background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
-.logo{font-size:26px;font-weight:900;color:#6554e8}
-.container{max-width:650px;margin:35px auto;padding:20px}
-.hero{text-align:center;padding:35px 10px}
-.hero h1{font-size:35px;margin-bottom:12px}
+
+body{
+font-family:Arial,sans-serif;
+background:#f7f7fb;
+color:#191927;
+}
+
+header{
+background:white;
+padding:18px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #eee;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.logo{
+font-size:26px;
+font-weight:900;
+color:#6554e8;
+}
+
+.container{
+max-width:650px;
+margin:25px auto;
+padding:20px;
+}
+
+.hero{
+text-align:center;
+padding:30px 10px;
+}
+
+.hero h1{
+font-size:32px;
+margin-bottom:12px;
+}
+
 .hero span{color:#6554e8}
-.hero p{color:#777;line-height:1.6}
-.card{background:white;padding:25px;border-radius:15px;border:1px solid #eee;margin:20px 0}
-input{width:100%;padding:14px;margin:9px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
-button{background:#6554e8;color:white;border:0;padding:13px 20px;border-radius:8px;cursor:pointer;font-size:15px}
-button:disabled{opacity:.6}
-.full{width:100%;margin-top:12px}
-.switch{text-align:center;margin-top:17px;color:#6554e8;cursor:pointer}
-.muted{color:#777;font-size:14px;line-height:1.5}
+
+.hero p{
+color:#777;
+line-height:1.6;
+}
+
+.card{
+background:white;
+padding:22px;
+border-radius:15px;
+border:1px solid #eee;
+margin:18px 0;
+}
+
+input,textarea{
+width:100%;
+padding:14px;
+margin:9px 0;
+border:1px solid #ddd;
+border-radius:8px;
+font-size:15px;
+font-family:Arial,sans-serif;
+}
+
+textarea{
+min-height:110px;
+resize:vertical;
+}
+
+button{
+background:#6554e8;
+color:white;
+border:0;
+padding:13px 20px;
+border-radius:8px;
+cursor:pointer;
+font-size:15px;
+}
+
+button:disabled{
+opacity:.6;
+cursor:not-allowed;
+}
+
+.full{
+width:100%;
+margin-top:12px;
+}
+
+.switch{
+text-align:center;
+margin-top:17px;
+color:#6554e8;
+cursor:pointer;
+}
+
+.muted{
+color:#777;
+font-size:14px;
+line-height:1.5;
+}
+
 .hidden{display:none!important}
-#message{padding:12px;border-radius:8px;margin-top:12px;font-size:14px;display:none}
-footer{text-align:center;padding:30px;color:#888;font-size:13px}
+
+#message{
+padding:12px;
+border-radius:8px;
+margin-top:12px;
+font-size:14px;
+display:none;
+background:#eeeaff;
+color:#4938bb;
+}
+
+.section-title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:25px 0 15px;
+}
+
+.section-title h2{font-size:22px}
+
+.post-card{
+background:white;
+padding:20px;
+border-radius:13px;
+border:1px solid #eee;
+margin-bottom:15px;
+}
+
+.post-header{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:15px;
+}
+
+.avatar{
+width:40px;
+height:40px;
+border-radius:50%;
+background:#eeeaff;
+color:#6554e8;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+font-size:17px;
+flex-shrink:0;
+}
+
+.author-info{
+flex:1;
+min-width:0;
+}
+
+.author-name{
+font-weight:bold;
+font-size:14px;
+}
+
+.author-username{
+color:#888;
+font-size:12px;
+margin-top:4px;
+}
+
+.post-time{
+color:#999;
+font-size:11px;
+}
+
+.post-body{
+font-size:15px;
+line-height:1.7;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+}
+
+.post-type{
+font-size:11px;
+color:#6554e8;
+margin-top:12px;
+}
+
+.empty-feed{
+text-align:center;
+padding:35px 15px;
+color:#888;
+line-height:1.8;
+}
+
+.empty-feed strong{
+color:#191927;
+display:block;
+font-size:18px;
+margin-bottom:8px;
+}
+
+#feedStatus{
+font-size:13px;
+color:#777;
+margin:10px 0;
+}
+
+footer{
+text-align:center;
+padding:30px;
+color:#888;
+font-size:13px;
+}
+
+@media(max-width:500px){
+.hero h1{font-size:27px}
+.container{padding:12px}
+.card{padding:18px}
+}
 </style>
 </head>
 
@@ -46,6 +248,8 @@ footer{text-align:center;padding:30px;color:#888;font-size:13px}
 </section>
 
 <div id="message"></div>
+
+<!-- AUTHENTICATION -->
 
 <section class="card" id="authBox">
 
@@ -77,6 +281,8 @@ footer{text-align:center;padding:30px;color:#888;font-size:13px}
 
 </section>
 
+<!-- USER PROFILE -->
+
 <section class="card hidden" id="profileBox">
 <h2>Your Challza account 🎉</h2>
 <p id="profileName" style="margin-top:15px;font-weight:bold"></p>
@@ -84,6 +290,49 @@ footer{text-align:center;padding:30px;color:#888;font-size:13px}
 <p id="profileEmail" class="muted"></p>
 <button class="full" onclick="logOut()">Log out</button>
 </section>
+
+<!-- CREATE POST -->
+
+<section class="card hidden" id="composerBox">
+
+<h2>Create a post ✍️</h2>
+
+<p class="muted" style="margin-top:7px">
+Share your thoughts with the Challza community.
+</p>
+
+<textarea
+id="postContent"
+maxlength="2000"
+placeholder="What's on your mind?"
+></textarea>
+
+<p class="muted" id="characterCount">0/2000 characters</p>
+
+<button class="full" id="publishBtn" onclick="publishPost()">
+Publish post
+</button>
+
+</section>
+
+<!-- SOCIAL FEED -->
+
+<section>
+
+<div class="section-title">
+<h2>Community Feed</h2>
+<button onclick="loadPosts()" style="padding:9px 13px">
+↻ Refresh
+</button>
+</div>
+
+<p id="feedStatus">Loading posts...</p>
+
+<div id="postsContainer"></div>
+
+</section>
+
+<!-- ABOUT -->
 
 <section class="card">
 <h2>About Challza</h2>
@@ -97,12 +346,11 @@ Share your ideas, challenge others and let the world decide. Your next big chall
 <footer>© 2026 Challza. Post it. Challenge it. Win it.</footer>
 
 <script>
-// 1. ADD YOUR SUPABASE DETAILS HERE
+
+// 1. SUPABASE CONNECTION
 
 const SUPABASE_URL = "https://lcfxamkumabjqojfrrqo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_9iNauKyR-qEa5o32epz3Fg_o9Ohb6K7";
-
-// 2. CONNECT TO SUPABASE
 
 const db = window.supabase.createClient(
 SUPABASE_URL,
@@ -110,16 +358,22 @@ SUPABASE_KEY
 );
 
 let currentUser = null;
+let profileCache = {};
+
+// 2. MESSAGES
 
 function message(text){
 const box = document.getElementById("message");
 box.textContent = text;
 box.style.display = "block";
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function clearMessage(){
 document.getElementById("message").style.display = "none";
 }
+
+// 3. SWITCH AUTHENTICATION FORMS
 
 function showLogin(){
 clearMessage();
@@ -133,9 +387,10 @@ document.getElementById("loginBox").classList.add("hidden");
 document.getElementById("signupBox").classList.remove("hidden");
 }
 
-// 3. REGISTER
+// 4. REGISTER
 
 async function signUp(){
+
 clearMessage();
 
 const name = document.getElementById("signupName").value.trim();
@@ -160,6 +415,7 @@ btn.disabled = true;
 btn.textContent = "Creating account...";
 
 try{
+
 const {data,error} = await db.auth.signUp({
 email,
 password,
@@ -179,17 +435,20 @@ message("Account created successfully! Welcome to Challza.");
 }else{
 message("Account created! Check your email for a verification link before logging in.");
 }
+
 }catch(error){
 message(error.message);
 }finally{
 btn.disabled = false;
 btn.textContent = "Create account";
 }
+
 }
 
-// 4. LOGIN
+// 5. LOGIN
 
 async function logIn(){
+
 clearMessage();
 
 const email = document.getElementById("loginEmail").value.trim();
@@ -204,6 +463,7 @@ btn.disabled = true;
 btn.textContent = "Logging in...";
 
 try{
+
 const {error} = await db.auth.signInWithPassword({
 email,
 password
@@ -212,47 +472,276 @@ password
 if(error) throw error;
 
 message("Login successful!");
+
 }catch(error){
 message(error.message);
 }finally{
 btn.disabled = false;
 btn.textContent = "Log in";
 }
+
 }
 
-// 5. DISPLAY USER PROFILE
+// 6. UPDATE USER PAGE
 
 async function updatePage(user){
+
 currentUser = user;
 
 if(user){
+
 document.getElementById("authBox").classList.add("hidden");
 document.getElementById("profileBox").classList.remove("hidden");
+document.getElementById("composerBox").classList.remove("hidden");
+
 document.getElementById("headerUser").textContent = "My account";
 
-const {data} = await db
+const {data,error} = await db
 .from("profiles")
 .select("username, display_name")
 .eq("id",user.id)
 .maybeSingle();
 
+if(error){
+console.log("Profile loading:",error.message);
+}
+
 document.getElementById("profileName").textContent =
-data?.display_name || "Challza member";
+data?.display_name || user.user_metadata?.display_name || "Challza member";
 
 document.getElementById("profileUsername").textContent =
-"@" + (data?.username || "member");
+"@" + (data?.username || user.user_metadata?.username || "member");
 
-document.getElementById("profileEmail").textContent = user.email || "";
+document.getElementById("profileEmail").textContent =
+user.email || "";
+
 }else{
+
 document.getElementById("authBox").classList.remove("hidden");
 document.getElementById("profileBox").classList.add("hidden");
+document.getElementById("composerBox").classList.add("hidden");
+
 document.getElementById("headerUser").textContent = "Welcome!";
-}
+
 }
 
-// 6. LOGOUT
+}
+
+// 7. CHARACTER COUNTER
+
+document.getElementById("postContent").addEventListener("input",function(){
+
+document.getElementById("characterCount").textContent =
+this.value.length + "/2000 characters";
+
+});
+
+// 8. PUBLISH POST
+
+async function publishPost(){
+
+clearMessage();
+
+if(!currentUser){
+return message("Please log in before publishing.");
+}
+
+const content = document.getElementById("postContent").value.trim();
+
+if(!content){
+return message("Write something before publishing.");
+}
+
+if(content.length > 2000){
+return message("Your post cannot exceed 2000 characters.");
+}
+
+const btn = document.getElementById("publishBtn");
+
+btn.disabled = true;
+btn.textContent = "Publishing...";
+
+try{
+
+const {error} = await db
+.from("posts")
+.insert({
+user_id:currentUser.id,
+body:content,
+post_type:"text",
+media_url:null
+});
+
+if(error) throw error;
+
+document.getElementById("postContent").value = "";
+document.getElementById("characterCount").textContent = "0/2000 characters";
+
+message("Your post has been published successfully! 🎉");
+
+await loadPosts();
+
+}catch(error){
+
+message("Could not publish post: " + error.message);
+
+}finally{
+
+btn.disabled = false;
+btn.textContent = "Publish post";
+
+}
+
+}
+
+// 9. LOAD COMMUNITY POSTS
+
+async function loadPosts(){
+
+const container = document.getElementById("postsContainer");
+const status = document.getElementById("feedStatus");
+
+status.textContent = "Loading posts...";
+container.replaceChildren();
+
+try{
+
+const {data:posts,error} = await db
+.from("posts")
+.select("id,user_id,body,post_type,media_url,created_at")
+.order("created_at",{ascending:false})
+.limit(50);
+
+if(error) throw error;
+
+if(!posts || posts.length === 0){
+
+status.textContent = "";
+
+const empty = document.createElement("div");
+empty.className = "empty-feed";
+
+const title = document.createElement("strong");
+title.textContent = "No posts yet!";
+
+const description = document.createElement("p");
+description.textContent = "Be the first to share something with the Challza community.";
+
+empty.append(title,description);
+container.appendChild(empty);
+
+return;
+
+}
+
+// GET POST AUTHORS
+
+const userIds = [...new Set(posts.map(post=>post.user_id))];
+
+let profiles = [];
+
+const {data:profileData,error:profileError} = await db
+.from("profiles")
+.select("id,username,display_name")
+.in("id",userIds);
+
+if(!profileError && profileData){
+profiles = profileData;
+}else{
+console.log("Author profiles unavailable:",profileError?.message);
+}
+
+profileCache = {};
+
+profiles.forEach(profile=>{
+profileCache[profile.id] = profile;
+});
+
+// DISPLAY POSTS
+
+posts.forEach(post=>{
+
+const profile = profileCache[post.user_id];
+
+const name = profile?.display_name || "Challza member";
+const username = profile?.username || "member";
+
+const card = document.createElement("article");
+card.className = "post-card";
+
+// HEADER
+
+const header = document.createElement("div");
+header.className = "post-header";
+
+const avatar = document.createElement("div");
+avatar.className = "avatar";
+avatar.textContent = name.charAt(0).toUpperCase();
+
+const authorInfo = document.createElement("div");
+authorInfo.className = "author-info";
+
+const authorName = document.createElement("div");
+authorName.className = "author-name";
+authorName.textContent = name;
+
+const authorUsername = document.createElement("div");
+authorUsername.className = "author-username";
+authorUsername.textContent = "@" + username;
+
+authorInfo.append(authorName,authorUsername);
+
+const time = document.createElement("div");
+time.className = "post-time";
+
+time.textContent = post.created_at
+? new Date(post.created_at).toLocaleString()
+: "";
+
+header.append(avatar,authorInfo,time);
+
+// POST CONTENT
+
+const body = document.createElement("div");
+body.className = "post-body";
+body.textContent = post.body;
+
+// POST TYPE
+
+const type = document.createElement("div");
+type.className = "post-type";
+type.textContent = post.post_type === "text"
+? "TEXT POST"
+: "COMMUNITY POST";
+
+card.append(header,body,type);
+
+container.appendChild(card);
+
+});
+
+status.textContent = posts.length + " posts loaded";
+
+}catch(error){
+
+status.textContent = "Unable to load posts.";
+
+const errorText = document.createElement("p");
+errorText.className = "muted";
+errorText.textContent = error.message;
+
+container.appendChild(errorText);
+
+console.error("Feed error:",error);
+
+}
+
+}
+
+// 10. LOGOUT
 
 async function logOut(){
+
 const {error} = await db.auth.signOut();
 
 if(error){
@@ -261,18 +750,33 @@ return;
 }
 
 message("You have logged out successfully.");
+
 showLogin();
+
 }
 
-// 7. CHECK LOGIN STATUS
+// 11. CHECK LOGIN STATUS
 
 db.auth.onAuthStateChange((event,session)=>{
+
 updatePage(session?.user || null);
+
 });
 
-db.auth.getSession().then(({data})=>{
+db.auth.getSession().then(({data,error})=>{
+
+if(error){
+message(error.message);
+return;
+}
+
 updatePage(data.session?.user || null);
+
 });
+
+// 12. INITIALIZE FEED
+
+loadPosts();
 
 </script>
 
