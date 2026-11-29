@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community - Challza</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f7fb;
+  color: #191927;
+}
+
+header {
+  background: white;
+  padding: 17px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  color: #6554e8;
+  font-size: 25px;
+  font-weight: 900;
+}
+
+nav {
+  display: flex;
+  gap: 17px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #777;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+nav a.active {
+  color: #6554e8;
+}
+
+.container {
+  max-width: 750px;
+  margin: 35px auto;
+  padding: 15px;
+}
+
+.intro {
+  margin-bottom: 25px;
+}
+
+.intro h1 {
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+
+.intro h1 span {
+  color: #6554e8;
+}
+
+.intro p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.post-box, .feed {
+  background: white;
+  padding: 22px;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+.post-box h3 {
+  margin-bottom: 10px;
+}
+
+.post-box p, .feed p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.placeholder {
+  border: 1px dashed #c8c1f5;
+  background: #faf9ff;
+  padding: 25px;
+  border-radius: 10px;
+  margin-top: 15px;
+  text-align: center;
+  color: #6554e8;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #888;
+  font-size: 13px;
+}
+
+@media(max-width: 500px) {
+  header { padding: 16px; }
+  nav { gap: 10px; }
+  nav a { font-size: 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Challza.</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="challenges.html">Challenges</a>
+    <a href="community.html" class="active">Community</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="intro">
+    <h1>Welcome to the <span>Community.</span></h1>
+    <p>
+      Share your thoughts, express your opinions,
+      connect with people and be part of the conversation.
+    </p>
+  </section>
+
+  <section class="post-box">
+    <h3>What's on your mind?</h3>
+    <p>Share something interesting with the Challza community.</p>
+    <div class="placeholder">
+      Your post composer will appear here.
+    </div>
+  </section>
+
+  <section class="feed">
+    <h3>Community Feed</h3>
+    <div class="placeholder">
+      Community posts will appear here.
+      <br><br>
+      Supabase integration coming next.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Challza. Post it. Challenge it. Win it.
+</footer>
+
+</body>
+  </html>
+  
